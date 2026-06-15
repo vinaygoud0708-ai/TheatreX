@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THEATREX PVT. LTD | Luxury Home Theater — Hyderabad</title>
+<meta name="description" content="Premium home theater and home automation solutions in Hyderabad. Theatrex Pvt. Ltd. — Banjara Hills.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='10' fill='%230d1b2a'/><text y='78' x='14' font-size='78' fill='%23c9a84c' font-family='Georgia,serif' font-weight='900'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+:root{
+  --navy:#0d1b2a;--ink:#07111c;--navy2:#111f30;--navy3:#1a2d44;
+  --gold:#c9a84c;--gold-l:#e8cc7a;--gold-d:#9a7a28;
+  --ivory:#f5efe6;--silver:#8a9eb8;--silver2:#5a7490;
+  --red:#e63232;--red-d:#c02020;--red-glow:rgba(230,50,50,.6);
+  --border:rgba(201,168,76,.18);--border2:rgba(201,168,76,.07);
+  --fh:'Cormorant Garamond',Georgia,serif;
+  --fb:'Jost',sans-serif;
+  --fbrand:'Montserrat',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--navy);color:var(--ivory);font-family:var(--fb);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+::selection{background:rgba(201,168,76,.25)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:2px}
+
+/* ── SCROLL PROGRESS ── */
+#bar{position:fixed;top:0;left:0;height:2px;z-index:9999;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));width:0}
+
+/* ============================================================
+   BRAND LOGO — THEATRE bold gold + X bigger bold red glowing
+   ============================================================ */
+.brand{
+  display:inline-flex;
+  align-items:baseline;
+  gap:.01em;
+  font-family:var(--fbrand);
+  font-weight:900;
+  line-height:1;
+}
+/* THEATRE part */
+.b-t{
+  color:var(--gold);
+  font-family:var(--fbrand);
+  font-weight:900;
+  letter-spacing:.04em;
+}
+/* X part — bigger + red glow pulse */
+.b-x{
+  color:var(--red);
+  font-family:var(--fbrand);
+  font-weight:900;
+  letter-spacing:0;
+  /* X is 1.45× the size of THEATRE letters */
+  font-size:1.45em;
+  /* pull it down so baseline aligns */
+  line-height:.75;
+  display:inline-block;
+  animation:xGlow 2s ease-in-out infinite;
+  position:relative;
+  top:.06em;
+}
+@keyframes xGlow{
+  0%,100%{
+    text-shadow:
+      0 0 10px rgba(230,50,50,.8),
+      0 0 25px rgba(230,50,50,.6),
+      0 0 50px rgba(230,50,50,.3);
+  }
+  50%{
+    text-shadow:
+      0 0 20px rgba(230,50,50,1),
+      0 0 45px rgba(230,50,50,.85),
+      0 0 80px rgba(230,50,50,.55),
+      0 0 120px rgba(230,50,50,.2);
+  }
+}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;z-index:99999;background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  transition:opacity .8s var(--ease),visibility .8s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-brand{font-size:3.8rem}
+.ld-sub{font-size:.58rem;letter-spacing:.5em;color:var(--silver);
+  text-transform:uppercase;margin-top:-.2rem}
+.ld-track{width:160px;height:1px;background:rgba(255,255,255,.08);overflow:hidden}
+.ld-fill{height:100%;width:0;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold));
+  animation:lf 2.2s var(--ease) forwards}
+@keyframes lf{to{width:100%}}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:8000;
+  padding:1.2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:.4s var(--ease)}
+#nav.solid{background:rgba(7,17,28,.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);padding:.8rem 2.5rem}
+#nav.hide{transform:translateY(-100%)}
+
+.nl{display:flex;align-items:center;gap:.7rem}
+.nl-mark{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fbrand);font-weight:900;font-size:1.2rem;color:var(--ink);
+  flex-shrink:0;
+}
+.nl-text{display:flex;flex-direction:column;gap:.04rem}
+/* Nav brand — slightly smaller X ratio still applies */
+.nl-brand{font-size:1.1rem}
+.nl-sub{font-size:.45rem;letter-spacing:.25em;color:var(--silver);
+  text-transform:uppercase;font-family:var(--fb);font-weight:300}
+
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--silver);position:relative;padding:.15rem 0;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover,.nav-links a.on{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.on::after{width:100%}
+
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.burger span{display:block;width:20px;height:1.5px;background:var(--gold);transition:.3s}
+.burger.o span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.o span:nth-child(2){opacity:0}
+.burger.o span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mob{display:none;position:fixed;inset:0;z-index:7999;
+  background:rgba(7,17,28,.97);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob.o{display:flex}
+.mob a{font-family:var(--fh);font-size:2rem;color:var(--ivory);transition:color .3s}
+.mob a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+#hero{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden}
+#hcanvas{position:absolute;inset:0;width:100%;height:100%}
+.hveil{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(7,17,28,.15) 0%,
+    transparent 40%,
+    rgba(7,17,28,.8) 85%,
+    rgba(7,17,28,1) 100%
+  );
+  z-index:1;
+}
+.hcontent{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+}
+
+/* ── HERO BRAND — the big title ── */
+/* THEATRE is the base size, X is 1.45× via the .b-x rule above */
+.hero-brand{
+  /* base font size for THEATRE letters */
+  font-size:clamp(3rem,8.5vw,7.5rem);
+  margin-bottom:.4rem;
+  animation:fu .9s var(--ease) .3s both;
+  /* let the oversized X breathe */
+  line-height:1.05;
+}
+
+.hpvt{
+  font-size:.7rem;letter-spacing:.6em;color:var(--silver);
+  text-transform:uppercase;margin-bottom:.8rem;
+  animation:fu .8s var(--ease) .5s both;
+}
+.htag{
+  font-size:clamp(.8rem,1.8vw,.95rem);color:var(--silver);
+  margin-bottom:2.2rem;font-weight:300;
+  animation:fu .8s var(--ease) .65s both;
+}
+.hbtns{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  animation:fu .8s var(--ease) .85s both;
+}
+
+.btn-g{
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));
+  color:var(--ink);border:none;
+  padding:.85rem 2rem;font-size:.75rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  border-radius:4px;cursor:pointer;
+  transition:.3s var(--ease);display:inline-block;
+}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,168,76,.35)}
+.btn-o{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--border);
+  padding:.85rem 2rem;font-size:.75rem;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;
+  border-radius:4px;cursor:pointer;
+  transition:.3s var(--ease);display:inline-block;
+}
+.btn-o:hover{background:rgba(201,168,76,.08);transform:translateY(-2px)}
+
+.hscroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  cursor:pointer;animation:fu .8s var(--ease) 1.1s both;
+}
+.hscroll span{font-size:.52rem;letter-spacing:.4em;color:var(--silver2);text-transform:uppercase}
+.hmouse{width:20px;height:32px;border:1px solid rgba(201,168,76,.3);
+  border-radius:10px;display:flex;justify-content:center;padding-top:5px}
+.hmouse::before{content:'';width:2px;height:5px;background:var(--gold);
+  border-radius:1px;animation:scrolld 2s ease infinite}
+@keyframes scrolld{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(7px);opacity:.3}}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ── SECTIONS ── */
+.sec{position:relative;overflow:hidden}
+.w{max-width:1200px;margin:0 auto;padding:6rem 2.5rem}
+.eye{font-size:.58rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.eye::before,.eye::after{content:'';height:1px;width:20px;
+  background:linear-gradient(90deg,transparent,var(--gold))}
+.eye::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.sh{font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;
+  line-height:1.2;margin-bottom:1rem}
+.tg{background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bd{font-size:.9rem;color:var(--silver);line-height:1.9;font-weight:300}
+.orn{display:flex;align-items:center;gap:.8rem;margin:1.2rem 0}
+.orn::before,.orn::after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.gem{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);
+  box-shadow:0 0 10px rgba(201,168,76,.4)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rvl{opacity:0;transform:translateX(-30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rvr{opacity:0;transform:translateX(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on,.rvl.on,.rvr.on{opacity:1;transform:none}
+
+/* ── ABOUT ── */
+#about{background:var(--navy)}
+.theatre-vis{
+  background:linear-gradient(160deg,var(--ink),#091525,var(--ink));
+  border:1px solid var(--border2);border-radius:8px;
+  aspect-ratio:16/10;position:relative;overflow:hidden;
+}
+.tv-screen-wrap{position:absolute;top:9%;left:50%;transform:translateX(-50%);
+  width:72%;padding:3px;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));border-radius:4px}
+.tv-screen{
+  background:linear-gradient(160deg,#0c1e3e,#0f2556,#160e50);
+  aspect-ratio:16/9;border-radius:2px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.tv-screen::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 35% 40%,rgba(60,100,200,.3),transparent 60%),
+              radial-gradient(ellipse at 65% 60%,rgba(90,40,170,.2),transparent 55%);
+  animation:scr 5s ease infinite alternate}
+@keyframes scr{0%{opacity:.8}100%{opacity:1}}
+/* Screen watermark brand */
+.tv-brand{position:relative;z-index:1;font-size:1.4rem;opacity:.3}
+.tv-brand .b-x{font-size:1.45em}
+.tv-scan{position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px);
+  z-index:2}
+.tv-seats{position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:center;gap:1.5%;
+  padding:0 8% 7%;height:36%;align-items:flex-end}
+.tv-seat{flex:1;max-width:60px;
+  background:linear-gradient(170deg,var(--navy3),var(--navy));
+  border-radius:5px 5px 2px 2px;height:78%;
+  border-top:1.5px solid rgba(201,168,76,.2)}
+.tv-spk{position:absolute;bottom:8%;width:5.5%;height:38%;
+  background:linear-gradient(180deg,var(--navy3),var(--ink));
+  border:1px solid var(--border2);border-radius:2px}
+.tv-spk-l{left:4%}.tv-spk-r{right:4%}
+.tv-beam{position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:14% solid transparent;border-right:14% solid transparent;
+  border-top:60% solid rgba(180,160,80,.03)}
+.tv-pill{position:absolute;font-size:.52rem;letter-spacing:.18em;color:var(--gold);
+  text-transform:uppercase;background:rgba(7,17,28,.75);backdrop-filter:blur(8px);
+  border:1px solid var(--border);padding:.3rem .7rem;border-radius:20px}
+.about-badge{position:absolute;bottom:-16px;right:-16px;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));
+  padding:1.1rem 1.4rem;border-radius:6px;text-align:center;z-index:2;
+  box-shadow:0 10px 30px rgba(201,168,76,.25)}
+.ab-n{font-family:var(--fh);font-size:1.5rem;font-weight:700;color:var(--ink);line-height:1}
+.ab-l{font-size:.5rem;letter-spacing:.15em;color:rgba(7,17,28,.6);text-transform:uppercase}
+
+/* Project stat cards */
+.proj-strip{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
+.proj-card{
+  flex:1;min-width:130px;padding:1.4rem 1rem;
+  background:var(--navy2);border:1px solid var(--border2);
+  border-radius:8px;text-align:center;
+  transition:.3s var(--ease);position:relative;overflow:hidden;
+}
+.proj-card::before{content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .35s}
+.proj-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-num{font-family:var(--fbrand);font-size:2.4rem;font-weight:900;
+  color:var(--gold);line-height:1;display:block;margin-bottom:.3rem}
+.proj-num .plus{color:var(--red)}
+.proj-lbl{font-size:.58rem;letter-spacing:.2em;color:var(--silver2);text-transform:uppercase}
+.proj-desc{font-size:.7rem;color:var(--silver);margin-top:.25rem;line-height:1.5}
+
+/* ── SERVICES ── */
+#services{background:var(--navy2)}
+.scard{background:var(--navy);border:1px solid var(--border2);border-radius:8px;
+  padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:.35s var(--ease)}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .35s}
+.scard:hover{border-color:var(--border);transform:translateY(-5px);background:var(--navy3)}
+.scard:hover::after{transform:scaleX(1)}
+.sc-n{position:absolute;top:.7rem;right:1rem;font-family:var(--fbrand);
+  font-size:2.8rem;font-weight:900;color:rgba(201,168,76,.05);line-height:1}
+.sc-i{font-size:1.8rem;margin-bottom:1rem;display:block}
+.sc-t{font-family:var(--fh);font-size:1.05rem;font-weight:600;color:var(--ivory);margin-bottom:.5rem}
+.sc-d{font-size:.8rem;color:var(--silver);line-height:1.8;font-weight:300}
+
+/* ── CUSTOMIZATION ── */
+#custom{background:var(--navy)}
+.skill-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.2rem}
+.sk-top{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.sk-n{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);font-weight:400}
+.sk-p{font-family:var(--fh);font-size:.9rem;color:var(--gold);font-weight:700}
+.sk-tr{height:2px;background:rgba(255,255,255,.06);border-radius:1px;overflow:hidden}
+.sk-f{height:100%;width:0;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));
+  border-radius:1px;transition:width 1.6s var(--ease);position:relative}
+.sk-f::after{content:'';position:absolute;right:-1px;top:-2px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold-l);box-shadow:0 0 8px var(--gold)}
+.eq-vis{background:var(--ink);border:1px solid var(--border2);border-radius:8px;
+  padding:1.5rem 1rem .8rem;display:flex;align-items:flex-end;gap:4px;
+  height:240px;position:relative;overflow:hidden}
+.eq-vis::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,.05),transparent 60%)}
+.eq-bar{flex:1;border-radius:2px 2px 0 0;min-height:5px;
+  position:relative;z-index:1;
+  background:linear-gradient(0deg,var(--gold-d),var(--gold),var(--gold-l))}
+.eq-lbl{position:absolute;bottom:.4rem;left:0;right:0;text-align:center;
+  font-size:.5rem;letter-spacing:.25em;color:var(--silver2);text-transform:uppercase}
+
+/* ── QUOTE ── */
+#quote{
+  background:linear-gradient(135deg,rgba(201,168,76,.03) 0%,transparent 50%,rgba(42,111,127,.03) 100%),var(--navy2);
+  border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+}
+.quote-body{max-width:800px;margin:0 auto;text-align:center;padding:7rem 2.5rem}
+.quote-text{font-family:var(--fh);font-style:italic;
+  font-size:clamp(1.3rem,3vw,2.1rem);font-weight:400;
+  line-height:1.75;color:var(--ivory);margin-bottom:1.5rem}
+.quote-text strong{font-style:normal;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.quote-attr{font-size:.62rem;letter-spacing:.35em;color:var(--silver2);text-transform:uppercase}
+
+/* ── GALLERY ── */
+#gallery{background:var(--navy2)}
+.gal-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.gi{border-radius:8px;overflow:hidden;border:1px solid var(--border2);
+  position:relative;transition:.35s var(--ease)}
+.gi:hover{border-color:var(--border);transform:scale(1.02)}
+.gi:first-child{grid-row:1/3}
+.gi:last-child{grid-row:1/3;grid-column:3}
+.gv{min-height:160px;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.7rem;padding:1.5rem;position:relative;overflow:hidden}
+.gv::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,.04),transparent 65%)}
+.gv1{background:linear-gradient(160deg,var(--ink),#0a1528,#080f1e);min-height:340px}
+.gv2{background:linear-gradient(160deg,#0e0a14,#130810)}
+.gv3{background:linear-gradient(160deg,#080e0c,#0a1408)}
+.gv4{background:linear-gradient(160deg,#0a0610,#14060c);min-height:340px}
+.gv5{background:linear-gradient(160deg,#080a12,#06080e)}
+.gi-icon{font-size:2.2rem;position:relative;z-index:1}
+.gi-title{font-family:var(--fh);font-size:.95rem;font-weight:600;
+  color:var(--ivory);text-align:center;position:relative;z-index:1}
+.gi-loc{font-size:.6rem;color:var(--silver2);letter-spacing:.1em;position:relative;z-index:1}
+.gi-cap{position:absolute;bottom:0;left:0;right:0;padding:.6rem 1rem;
+  background:linear-gradient(to top,rgba(7,17,28,.92),transparent);
+  font-size:.58rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+
+/* ── CONTACT ── */
+#contact{background:var(--navy)}
+.con-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.ci{display:flex;align-items:flex-start;gap:.9rem;padding:1rem 1.1rem;
+  background:var(--navy2);border:1px solid var(--border2);
+  border-radius:6px;margin-bottom:.8rem;transition:.3s}
+.ci:hover{border-color:var(--border)}
+.ci-icon{width:38px;height:38px;border-radius:6px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.88rem;color:var(--gold)}
+.ci-lbl{font-size:.55rem;letter-spacing:.2em;color:var(--gold);
+  text-transform:uppercase;display:block;margin-bottom:.15rem}
+.ci-val{font-size:.83rem;color:var(--ivory);line-height:1.5}
+.ci-val a{color:var(--ivory);transition:color .3s}
+.ci-val a:hover{color:var(--gold)}
+.fbox{background:var(--navy2);border:1px solid var(--border);
+  border-radius:8px;padding:2.2rem;position:relative;overflow:hidden}
+.fbox::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gold-d),var(--gold),var(--gold-d),transparent)}
+.f-title{font-family:var(--fh);font-size:1.5rem;color:var(--ivory);margin-bottom:.2rem}
+.f-sub{font-size:.72rem;color:var(--silver);margin-bottom:1.8rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.fg{margin-bottom:1rem}
+.fl{display:block;font-size:.58rem;letter-spacing:.22em;color:var(--silver);
+  text-transform:uppercase;margin-bottom:.38rem}
+.fi,.fta,.fsel{width:100%;background:rgba(255,255,255,.03);
+  border:1px solid rgba(201,168,76,.12);color:var(--ivory);
+  padding:.8rem 1rem;font-family:var(--fb);font-size:.83rem;
+  border-radius:4px;outline:none;transition:.3s;appearance:none}
+.fi:focus,.fta:focus,.fsel:focus{border-color:var(--gold);background:rgba(201,168,76,.03)}
+.fi::placeholder,.fta::placeholder{color:rgba(255,255,255,.18)}
+.fta{resize:vertical;min-height:100px}
+.fsel{cursor:pointer}.fsel option{background:var(--navy2)}
+.fsub{width:100%;padding:.9rem;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));
+  color:var(--ink);border:none;border-radius:4px;font-family:var(--fb);
+  font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  cursor:pointer;transition:.3s;margin-top:.3rem}
+.fsub:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.3)}
+.fsub:disabled{opacity:.55;cursor:not-allowed}
+.fmsg{display:none;padding:.8rem;border-radius:4px;font-size:.78rem;text-align:center;margin-top:.7rem}
+.fmsg.ok{display:block;background:rgba(46,200,130,.08);border:1px solid #2ec882;color:#2ec882}
+.fmsg.err{display:block;background:rgba(220,80,80,.08);border:1px solid #e05050;color:#e05050}
+
+/* ── FOOTER ── */
+#footer{background:var(--ink);border-top:1px solid var(--border2);padding:3.5rem 2.5rem 2rem}
+.ft{max-width:1200px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;
+  padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.ft-tag{font-size:.5rem;letter-spacing:.25em;color:var(--silver2);
+  text-transform:uppercase;margin-bottom:.8rem;display:block}
+.ft-desc{font-size:.78rem;color:var(--silver2);line-height:1.8;max-width:230px}
+.ft-ct{font-size:.56rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.ft-l{display:flex;flex-direction:column;gap:.55rem}
+.ft-l a{font-size:.78rem;color:var(--silver2);transition:color .3s;
+  display:flex;align-items:center;gap:.4rem}
+.ft-l a::before{content:'›';color:var(--gold-d)}
+.ft-l a:hover{color:var(--gold)}
+.ft-c-l{display:flex;flex-direction:column;gap:.65rem}
+.ft-c-i{font-size:.75rem;color:var(--silver2);display:flex;gap:.45rem;line-height:1.5}
+.ft-c-i a{color:var(--silver2)}.ft-c-i a:hover{color:var(--gold)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.8rem;padding-top:2rem}
+.ft-copy{font-size:.65rem;color:var(--silver2);letter-spacing:.06em}
+.socials{display:flex;gap:.6rem}
+.soc{width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--silver2);transition:.3s}
+.soc:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* ── WHATSAPP ── */
+#wa{position:fixed;bottom:1.8rem;right:1.8rem;z-index:8000;
+  display:flex;align-items:center;gap:.6rem;
+  background:#25D366;color:#fff;
+  padding:.7rem 1.2rem .7rem .85rem;
+  border-radius:50px;font-size:.72rem;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 4px 18px rgba(37,211,102,.35);transition:.3s;text-decoration:none}
+#wa:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(37,211,102,.45)}
+#wa::before{content:'';position:absolute;inset:0;border-radius:50px;
+  background:rgba(255,255,255,.15);animation:wap 2.5s ease infinite}
+@keyframes wap{0%{transform:scale(1);opacity:.5}70%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}
+.wa-i{font-size:1.2rem;position:relative;z-index:1}
+.wa-t{position:relative;z-index:1}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .g2{grid-template-columns:1fr;gap:2.5rem}
+  .g4{grid-template-columns:1fr 1fr}
+  .con-grid{grid-template-columns:1fr;gap:2.5rem}
+  .nav-links{display:none}.burger{display:flex}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .gi:first-child,.gi:last-child{grid-row:auto;grid-column:auto}
+}
+@media(max-width:640px){
+  .g4{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr}
+  .ft-bottom{flex-direction:column;text-align:center}
+  .gal-grid{grid-template-columns:1fr}
+  .hbtns{flex-direction:column;align-items:center}
+  .hbtns a{width:100%;max-width:240px;text-align:center}
+  #wa .wa-t{display:none}
+  #wa{padding:.85rem}
+  .w{padding:4rem 1.5rem}
+  .proj-strip{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="ld-brand">
+    <div class="brand" style="font-size:3.8rem">
+      <span class="b-t">THEATRE</span><span class="b-x">X</span>
+    </div>
+  </div>
+  <div class="ld-sub">Pvt. Ltd. · Hyderabad</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#hero" class="nl">
+    <div class="nl-mark">T</div>
+    <div class="nl-text">
+      <div class="nl-brand">
+        <span class="brand" style="font-size:1.1rem">
+          <span class="b-t">THEATRE</span><span class="b-x">X</span>
+        </span>
+      </div>
+      <span class="nl-sub">Home Theater &amp; Automation</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="on">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <a href="#hero" onclick="cm()">Home</a>
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#gallery" onclick="cm()">Gallery</a>
+  <a href="#contact" onclick="cm()">Contact</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="hcanvas"></canvas>
+  <div class="hveil"></div>
+  <div class="hcontent">
+
+    <!-- NO badge/location text on hero — removed as requested -->
+
+    <!-- Big logo: THEATRE bold gold, X bigger bold red glowing -->
+    <div class="hero-brand brand">
+      <span class="b-t">THEATRE</span><span class="b-x">X</span>
+    </div>
+
+    <p class="hpvt">P V T &nbsp;&nbsp; L T D</p>
+    <p class="htag">Home Theater &amp; Home Automation — Hyderabad</p>
+    <div class="hbtns">
+      <a href="#about" class="btn-g">Explore</a>
+      <a href="#contact" class="btn-o">Contact Us</a>
+    </div>
+  </div>
+  <div class="hscroll"
+    onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <div class="hmouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="sec">
+  <div class="w">
+    <div class="g2">
+      <!-- LEFT TEXT -->
+      <div class="rvl">
+        <div class="eye">Our Story</div>
+        <h2 class="sh">About <span class="tg">Theatrex</span></h2>
+        <div class="orn"><div class="gem"></div></div>
+        <p class="bd" style="margin-bottom:1rem">
+          We at Theatrex Systems Pvt. Ltd. are in pursuit of exemplary excellence.
+          Passionate and enthusiastic about music and technology — cognizant of
+          audio video systems and the advanced technology that powers them.
+        </p>
+        <p class="bd" style="margin-bottom:1.8rem">
+          We provide world class solutions for Home Theatre and ensure a tenacious
+          experience at its greatest brilliance. Based in Banjara Hills, Hyderabad —
+          delivering cinematic experiences to your home.
+        </p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem">
+          <a href="#contact" class="btn-g">Free Consultation</a>
+          <a href="#services" class="btn-o">Our Services</a>
+        </div>
+
+        <!-- Simple honest stats — 50+ projects, 5+ years -->
+        <div class="proj-strip">
+          <div class="proj-card rv" style="transition-delay:.05s">
+            <span class="proj-num">50<span class="plus">+</span></span>
+            <span class="proj-lbl">Projects Done</span>
+            <p class="proj-desc">Homes transformed across Hyderabad</p>
+          </div>
+          <div class="proj-card rv" style="transition-delay:.1s">
+            <span class="proj-num">5<span class="plus">+</span></span>
+            <span class="proj-lbl">Years Experience</span>
+            <p class="proj-desc">Serving clients with passion &amp; precision</p>
+          </div>
+          <div class="proj-card rv" style="transition-delay:.15s">
+            <span class="proj-num">100<span class="plus">%</span></span>
+            <span class="proj-lbl">Satisfaction</span>
+            <p class="proj-desc">Every client delighted, every time</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT VISUAL -->
+      <div class="rvr" style="position:relative;padding-bottom:1.5rem;padding-right:1.5rem">
+        <div class="theatre-vis">
+          <div class="tv-beam"></div>
+          <div class="tv-screen-wrap">
+            <div class="tv-screen">
+              <!-- Watermark brand on screen -->
+              <div class="tv-brand brand">
+                <span class="b-t">THEATRE</span><span class="b-x">X</span>
+              </div>
+              <div class="tv-scan"></div>
+            </div>
+          </div>
+          <div class="tv-seats">
+            <div class="tv-seat"></div><div class="tv-seat"></div>
+            <div class="tv-seat"></div><div class="tv-seat"></div>
+            <div class="tv-seat"></div>
+          </div>
+          <div class="tv-spk tv-spk-l"></div>
+          <div class="tv-spk tv-spk-r"></div>
+          <div class="tv-pill" style="top:.7rem;left:.7rem">✦ 4K Laser</div>
+          <div class="tv-pill" style="top:.7rem;right:.7rem">Dolby Atmos</div>
+        </div>
+        <div class="about-badge">
+          <div class="ab-n">★★★★★</div>
+          <div class="ab-l">Premium Rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services" class="sec">
+  <div class="w">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="eye rv" style="justify-content:center">What We Do</div>
+      <h2 class="sh rv" style="text-align:center">Our <span class="tg">Services</span></h2>
+      <p class="bd rv" style="max-width:580px;margin:.6rem auto 0">
+        Your home theater is an all-inclusive entertainment universe —
+        movies, sports, gaming and music, all experienced at peak quality.
+      </p>
+    </div>
+    <div class="g4">
+      <div class="scard rv" style="transition-delay:.04s">
+        <span class="sc-n">01</span><span class="sc-i">🎬</span>
+        <div class="sc-t">Home Theatre</div>
+        <p class="sc-d">Professional cinema installation with precision acoustic calibration and optimal viewing setup.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.08s">
+        <span class="sc-n">02</span><span class="sc-i">🏠</span>
+        <div class="sc-t">Home Automation</div>
+        <p class="sc-d">Intelligent ecosystems unifying entertainment, lighting, climate and security seamlessly.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.12s">
+        <span class="sc-n">03</span><span class="sc-i">💡</span>
+        <div class="sc-t">Smart Lighting</div>
+        <p class="sc-d">Scene-based lighting with 16M colours — cinema, dining, wellness, all on one command.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.16s">
+        <span class="sc-n">04</span><span class="sc-i">🎵</span>
+        <div class="sc-t">Acoustic Treatment</div>
+        <p class="sc-d">Studio-grade panels and diffusers engineered for your specific room dimensions.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.2s">
+        <span class="sc-n">05</span><span class="sc-i">📺</span>
+        <div class="sc-t">4K Display Setup</div>
+        <p class="sc-d">OLED, QLED and 4K laser projectors — every pixel calibrated for perfection.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.24s">
+        <span class="sc-n">06</span><span class="sc-i">🔊</span>
+        <div class="sc-t">Surround Sound</div>
+        <p class="sc-d">Dolby Atmos and DTS:X systems with precisely placed speakers for total immersion.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.28s">
+        <span class="sc-n">07</span><span class="sc-i">📱</span>
+        <div class="sc-t">Control Systems</div>
+        <p class="sc-d">Voice, phone, tablet and keypad control — everything unified in one interface.</p>
+      </div>
+      <div class="scard rv" style="transition-delay:.32s">
+        <span class="sc-n">08</span><span class="sc-i">🔒</span>
+        <div class="sc-t">Security</div>
+        <p class="sc-d">Smart CCTV, biometric locks and alarms fully integrated in your smart home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CUSTOMIZATION ── -->
+<section id="custom" class="sec">
+  <div class="w">
+    <div class="g2">
+      <div class="rvl">
+        <div class="eye">Tailored For You</div>
+        <h2 class="sh">Every Budget. <span class="tg">Every Vision.</span></h2>
+        <div class="orn"><div class="gem"></div></div>
+        <p class="bd" style="margin-bottom:1rem">
+          Customized theater packages for every budget and preference.
+          Our engineers design, install and program each system to your exact vision.
+        </p>
+        <p class="bd" style="margin-bottom:1.8rem">
+          From an intimate 2-seat media room to a full private cinema —
+          we engineer experiences that leave guests speechless.
+        </p>
+        <ul class="skill-list">
+          <li>
+            <div class="sk-top"><span class="sk-n">Home Theatre Design</span><span class="sk-p">95%</span></div>
+            <div class="sk-tr"><div class="sk-f" data-w="95"></div></div>
+          </li>
+          <li>
+            <div class="sk-top"><span class="sk-n">Audio Engineering</span><span class="sk-p">90%</span></div>
+            <div class="sk-tr"><div class="sk-f" data-w="90"></div></div>
+          </li>
+          <li>
+            <div class="sk-top"><span class="sk-n">Home Automation</span><span class="sk-p">88%</span></div>
+            <div class="sk-tr"><div class="sk-f" data-w="88"></div></div>
+          </li>
+          <li>
+            <div class="sk-top"><span class="sk-n">Acoustic Treatment</span><span class="sk-p">92%</span></div>
+            <div class="sk-tr"><div class="sk-f" data-w="92"></div></div>
+          </li>
+        </ul>
+        <div style="margin-top:2rem">
+          <a href="#contact" class="btn-g">Get Custom Quote</a>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="eq-vis" id="eqv">
+          <div class="eq-lbl">Live Audio Spectrum</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE ── -->
+<section id="quote" class="sec">
+  <div class="quote-body">
+    <div class="orn rv" style="max-width:160px;margin:0 auto 1.5rem"><div class="gem"></div></div>
+    <blockquote class="quote-text rv">
+      "We are <strong>connoisseurs</strong> about Home Automation and Home Theatre —
+      and it is our persistent endeavor to deliver <strong>beyond excellence</strong>
+      and client contentment for decades to come."
+    </blockquote>
+    <span class="quote-attr rv">— M.A. Azeem, Founder · Theatrex Pvt. Ltd. · Hyderabad</span>
+    <div class="orn rv" style="max-width:160px;margin:1.5rem auto 0"><div class="gem"></div></div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery" class="sec">
+  <div class="w">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div class="eye rv" style="justify-content:center">Our Portfolio</div>
+      <h2 class="sh rv" style="text-align:center">Project <span class="tg">Showcase</span></h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gi rvl">
+        <div class="gv gv1">
+          <div class="gi-icon">🎬</div>
+          <div class="gi-title">Dedicated Home Cinema</div>
+          <div class="gi-loc">Banjara Hills, Hyderabad</div>
+        </div>
+        <div class="gi-cap">Luxury Home Theatre</div>
+      </div>
+      <div class="gi rv" style="transition-delay:.06s">
+        <div class="gv gv2">
+          <div class="gi-icon">💡</div>
+          <div class="gi-title">Smart Lighting</div>
+          <div class="gi-loc">Jubilee Hills</div>
+        </div>
+        <div class="gi-cap">Architectural Lighting</div>
+      </div>
+      <div class="gi rv" style="transition-delay:.1s">
+        <div class="gv gv3">
+          <div class="gi-icon">🔊</div>
+          <div class="gi-title">Acoustic Treatment</div>
+          <div class="gi-loc">Madhapur</div>
+        </div>
+        <div class="gi-cap">Acoustic Engineering</div>
+      </div>
+      <div class="gi rvr">
+        <div class="gv gv4">
+          <div class="gi-icon">🏠</div>
+          <div class="gi-title">Full Villa Automation</div>
+          <div class="gi-loc">Film Nagar, Hyderabad</div>
+        </div>
+        <div class="gi-cap">Home Automation</div>
+      </div>
+      <div class="gi rv" style="transition-delay:.06s">
+        <div class="gv gv5">
+          <div class="gi-icon">🎵</div>
+          <div class="gi-title">Multi-Room Audio</div>
+          <div class="gi-loc">Hitech City</div>
+        </div>
+        <div class="gi-cap">Distributed Audio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="sec">
+  <div class="w">
+    <div style="text-align:center;margin-bottom:3.5rem">
+      <div class="eye rv" style="justify-content:center">Get In Touch</div>
+      <h2 class="sh rv" style="text-align:center">Contact <span class="tg">Us</span></h2>
+    </div>
+    <div class="con-grid">
+      <div class="rvl">
+        <p class="bd" style="margin-bottom:1.5rem">
+          Ready to transform your space? Reach out for a free consultation.
+        </p>
+        <div class="ci">
+          <div class="ci-icon">👤</div>
+          <div><span class="ci-lbl">Director</span><div class="ci-val">M.A. Azeem</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">📞</div>
+          <div>
+            <span class="ci-lbl">Phone</span>
+            <div class="ci-val">
+              <a href="tel:9948595596">+91 99485 95596</a><br>
+              <small style="color:var(--silver2)">Admin: </small>
+              <a href="tel:9505595037">+91 95055 95037</a>
+            </div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <span class="ci-lbl">Email</span>
+            <div class="ci-val">
+              <a href="mailto:azeem@theatrexsystem.in">azeem@theatrexsystem.in</a>
+            </div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">📍</div>
+          <div>
+            <span class="ci-lbl">Address</span>
+            <div class="ci-val">
+              4th Floor, Mastan Mansion<br>
+              Road No 10, Banjara Hills<br>
+              Hyderabad — 500034
+            </div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <span class="ci-lbl">Hours</span>
+            <div class="ci-val">
+              Mon – Sat: 9 AM – 7 PM<br>Sunday: By Appointment
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="fbox">
+          <div class="f-title">Send a <span class="tg">Message</span></div>
+          <div class="f-sub">We respond within 24 hours</div>
+          <form id="cf" onsubmit="send(event)">
+            <div class="f-row fg">
+              <div>
+                <label class="fl">Full Name *</label>
+                <input type="text" name="from_name" class="fi" placeholder="Your name" required>
+              </div>
+              <div>
+                <label class="fl">Email *</label>
+                <input type="email" name="from_email" class="fi" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl">Phone</label>
+              <input type="tel" name="phone" class="fi" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="fg">
+              <label class="fl">Service</label>
+              <select name="service" class="fi fsel">
+                <option value="">Select...</option>
+                <option>Home Theatre Installation</option>
+                <option>Home Automation</option>
+                <option>Smart Lighting</option>
+                <option>Acoustic Treatment</option>
+                <option>Complete Package</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="fl">Message *</label>
+              <textarea name="message" class="fi fta"
+                placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="fsub" id="sbtn">✦ Send Message</button>
+            <div class="fmsg" id="fmsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="ft">
+    <div class="ft-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem">
+          <div class="nl-mark">T</div>
+          <div class="brand" style="font-size:1.4rem">
+            <span class="b-t">THEATRE</span><span class="b-x">X</span>
+          </div>
+        </div>
+        <span class="ft-tag">Home Theater &amp; Automation · Hyderabad</span>
+        <p class="ft-desc">Luxury home theater and smart home automation from Banjara Hills, Hyderabad.</p>
+        <div class="socials" style="margin-top:1rem">
+          <a href="#" class="soc">📸</a>
+          <a href="#" class="soc">👍</a>
+          <a href="#" class="soc">▶️</a>
+          <a href="#" class="soc">💼</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-ct">Quick Links</div>
+        <ul class="ft-l">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#custom">Customization</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-ct">Services</div>
+        <ul class="ft-l">
+          <li><a href="#services">Home Theatre</a></li>
+          <li><a href="#services">Home Automation</a></li>
+          <li><a href="#services">Smart Lighting</a></li>
+          <li><a href="#services">Acoustic Treatment</a></li>
+          <li><a href="#services">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-ct">Contact</div>
+        <ul class="ft-c-l">
+          <li class="ft-c-i">📍 4th Floor, Mastan Mansion, Road No 10, Banjara Hills, Hyderabad – 500034</li>
+          <li class="ft-c-i">📞 <a href="tel:9948595596">+91 99485 95596</a></li>
+          <li class="ft-c-i">✉️ <a href="mailto:azeem@theatrexsystem.in">azeem@theatrexsystem.in</a></li>
+          <li class="ft-c-i">🕐 Mon–Sat: 9 AM – 7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2025 THEATREX PVT. LTD — All Rights Reserved. Hyderabad, India.</div>
+      <div class="ft-copy" style="color:var(--gold-d)">Crafted for Cinematic Excellence ✦</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919948595596?text=Hello%20Theatrex!%20I'm%20interested%20in%20your%20services."
+   id="wa" target="_blank" rel="noopener">
+  <span class="wa-i">💬</span>
+  <span class="wa-t">Chat With Us</span>
+</a>
+
+<script>
+'use strict';
+try { emailjs.init("YOUR_PUBLIC_KEY"); } catch(e) {}
+
+/* Loader */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const l = document.getElementById('loader');
+    l.classList.add('out');
+    setTimeout(() => l.remove(), 900);
+  }, 2400);
+});
+
+/* Scroll progress */
+window.addEventListener('scroll', () => {
+  document.getElementById('bar').style.width =
+    (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+}, { passive: true });
+
+/* Navbar */
+const nav = document.getElementById('nav');
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('solid', y > 50);
+  nav.classList.toggle('hide', y > lastY && y > 250);
+  lastY = y;
+  ['hero','about','services','custom','gallery','contact'].forEach(id => {
+    const el = document.getElementById(id);
+    const a  = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (!el || !a) return;
+    const r = el.getBoundingClientRect();
+    if (r.top <= 100 && r.bottom > 100) {
+      document.querySelectorAll('.nav-links a').forEach(x => x.classList.remove('on'));
+      a.classList.add('on');
+    }
+  });
+}, { passive: true });
+
+/* Burger */
+const burger = document.getElementById('burger');
+const mob    = document.getElementById('mob');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('o');
+  mob.classList.toggle('o');
+});
+function cm() {
+  burger.classList.remove('o');
+  mob.classList.remove('o');
+}
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('.sk-f').forEach(f => {
+      setTimeout(() => { f.style.width = f.dataset.w + '%'; }, 200);
+    });
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el => io.observe(el));
+
+const skIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting)
+      e.target.querySelectorAll('.sk-f').forEach(f =>
+        setTimeout(() => { f.style.width = f.dataset.w + '%'; }, 250));
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-list').forEach(el => skIO.observe(el));
+
+/* EQ Bars */
+const eqv = document.getElementById('eqv');
+if (eqv) {
+  const N = 24, bars = [], phases = [], speeds = [];
+  for (let i = 0; i < N; i++) {
+    const b = document.createElement('div');
+    b.className = 'eq-bar';
+    eqv.insertBefore(b, eqv.querySelector('.eq-lbl'));
+    bars.push(b);
+    phases.push(Math.random() * Math.PI * 2);
+    speeds.push(1.2 + Math.random() * 2.2);
+  }
+  let t = 0, raf = null;
+  function animEQ() {
+    t += 0.018;
+    bars.forEach((b, i) => {
+      b.style.height = (6 + Math.abs(Math.sin(t * speeds[i] + phases[i])) * 90) + '%';
+    });
+    raf = requestAnimationFrame(animEQ);
+  }
+  new IntersectionObserver(e => {
+    if (e[0].isIntersecting) { if (!raf) animEQ(); }
+    else { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+  }, { threshold: 0.1 }).observe(eqv);
+}
+
+/* Form */
+function send(e) {
+  e.preventDefault();
+  const btn = document.getElementById('sbtn');
+  const msg = document.getElementById('fmsg');
+  btn.disabled = true;
+  btn.textContent = '⌛ Sending...';
+  msg.className = 'fmsg';
+  emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', document.getElementById('cf'))
+    .then(() => {
+      btn.textContent = '✓ Sent!';
+      msg.className = 'fmsg ok';
+      msg.textContent = '✓ Thank you! We will contact you within 24 hours.';
+      document.getElementById('cf').reset();
+      setTimeout(() => { btn.disabled = false; btn.textContent = '✦ Send Message'; }, 4000);
+    }, () => {
+      btn.disabled = false;
+      btn.textContent = '✦ Send Message';
+      msg.className = 'fmsg err';
+      msg.textContent = '✗ Failed. Please call +91 9948595596';
+    });
+}
+
+/* THREE.JS HERO SCENE */
+(function () {
+  if (typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('hcanvas');
+  if (!canvas) return;
+  const mob = window.innerWidth < 768;
+  const W = window.innerWidth, H = window.innerHeight;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas, antialias: !mob, powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mob ? 1 : 1.5));
+  renderer.setSize(W, H);
+  renderer.setClearColor(0x07111c);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x07111c, 0.03);
+  const camera = new THREE.PerspectiveCamera(52, W / H, 0.1, 120);
+  camera.position.set(0, 1.6, 10);
+
+  /* Lights */
+  scene.add(new THREE.AmbientLight(0xfff0d0, 0.35));
+  const keyL = new THREE.DirectionalLight(0xfff5e0, 0.7);
+  keyL.position.set(3, 8, 5); scene.add(keyL);
+  const scPt = new THREE.PointLight(0x4466cc, 3.5, 20);
+  scPt.position.set(0, 2.5, -8); scene.add(scPt);
+  scene.add(Object.assign(
+    new THREE.PointLight(0xffd07a, 1.0, 14),
+    { position: new THREE.Vector3(0, 6, 3) }
+  ));
+  [[-5.5, 2, -7],[5.5, 2, -7]].forEach(([x,y,z]) => {
+    scene.add(Object.assign(
+      new THREE.PointLight(0xc9a84c, 1.2, 10),
+      { position: new THREE.Vector3(x, y, z) }
+    ));
+  });
+
+  /* Materials */
+  const navyM = new THREE.MeshLambertMaterial({ color: 0x0d1b2a });
+  const inkM  = new THREE.MeshLambertMaterial({ color: 0x07111c });
+  const flrM  = new THREE.MeshStandardMaterial({ color: 0x0a1420, roughness: 0.08, metalness: 0.85 });
+  const seatM = new THREE.MeshLambertMaterial({ color: 0x111f30 });
+  const goldM = new THREE.MeshStandardMaterial({ color: 0xc9a84c, roughness: 0.18, metalness: 0.95 });
+  const spkM  = new THREE.MeshStandardMaterial({ color: 0x080f18, roughness: 0.25, metalness: 0.8 });
+  const scrM  = new THREE.MeshStandardMaterial({
+    color: 0xfafafa, emissive: 0x2233aa, emissiveIntensity: 0.6, roughness: 0.92
+  });
+
+  /* Room */
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(22, 28), flrM);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -1; scene.add(floor);
+
+  [{p:[0,5.5,-12],ry:0},{p:[-11,5.5,2],ry:Math.PI/2},{p:[11,5.5,2],ry:-Math.PI/2}]
+    .forEach(({p,ry}) => {
+      const w = new THREE.Mesh(new THREE.PlaneGeometry(28,13), navyM);
+      w.position.set(...p); w.rotation.y = ry; scene.add(w);
+    });
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(22, 28), inkM);
+  ceil.rotation.x = Math.PI / 2; ceil.position.y = 11; scene.add(ceil);
+
+  /* Screen */
+  const sFrame = new THREE.Mesh(new THREE.BoxGeometry(11.2, 6.8, 0.15), goldM);
+  sFrame.position.set(0, 3.5, -11.8); scene.add(sFrame);
+  const sSurf = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 6.0), scrM);
+  sSurf.position.set(0, 3.5, -11.65); scene.add(sSurf);
+  const sGlow = new THREE.Mesh(new THREE.PlaneGeometry(18, 10),
+    new THREE.MeshBasicMaterial({ color: 0x2233bb, transparent: true, opacity: 0.05, side: THREE.DoubleSide }));
+  sGlow.position.set(0, 3.5, -11.3); scene.add(sGlow);
+
+  /* Projector */
+  const pBody = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.3, 0.65),
+    new THREE.MeshStandardMaterial({ color: 0x111f2e, roughness: 0.4, metalness: 0.75 }));
+  pBody.position.set(0, 10.35, 1.5); scene.add(pBody);
+  const pLens = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.24, 12), goldM);
+  pLens.rotation.x = Math.PI / 2; pLens.position.set(0, 10.35, 1.2); scene.add(pLens);
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(4.2, 12.5, 20, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0x8899cc, transparent: true, opacity: 0.04, side: THREE.DoubleSide }));
+  beam.position.set(0, 5, -5); beam.rotation.x = -Math.PI / 2; scene.add(beam);
+
+  /* Seats */
+  function mkSeat(x, z, y) {
+    const g = new THREE.Group();
+    g.add(Object.assign(
+      new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.1, 1.0), seatM),
+      { position: new THREE.Vector3(0, 0.05, 0) }
+    ));
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.9, 0.13), seatM);
+    back.position.set(0, 0.58, -0.42); g.add(back);
+    [-0.45, 0.45].forEach(ax => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, 0.72), goldM);
+      arm.position.set(ax, 0.4, -0.1); g.add(arm);
+    });
+    g.position.set(x, y, z); return g;
+  }
+  [-3,-1.5,0,1.5,3].forEach(x => scene.add(mkSeat(x, 2, -0.5)));
+  [-3,-1.5,0,1.5,3].forEach(x => scene.add(mkSeat(x, 5.5, 0.2)));
+  scene.add(Object.assign(
+    new THREE.Mesh(new THREE.BoxGeometry(22, 0.3, 3.2), navyM),
+    { position: new THREE.Vector3(0, -0.87, 5.5) }
+  ));
+  scene.add(Object.assign(
+    new THREE.Mesh(new THREE.BoxGeometry(22, 0.02, 0.04),
+      new THREE.MeshBasicMaterial({ color: 0xc9a84c, transparent: true, opacity: 0.4 })),
+    { position: new THREE.Vector3(0, -0.71, 3.8) }
+  ));
+
+  /* Speakers */
+  [-5.5, 5.5].forEach(x => {
+    const g = new THREE.Group();
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(0.52, 2.1, 0.48), spkM);
+    cab.position.y = 1.05; g.add(cab);
+    [0, 2.1].forEach(dy => {
+      g.add(Object.assign(
+        new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.04, 0.5), goldM),
+        { position: new THREE.Vector3(0, dy, 0) }
+      ));
+    });
+    g.position.set(x, -1, -10.5); scene.add(g);
+  });
+
+  /* Sound bars */
+  const sbM2 = new THREE.MeshBasicMaterial({ color: 0xc9a84c });
+  const sBars = Array.from({ length: 7 }, (_, i) => {
+    const sb = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.5, 0.1), sbM2.clone());
+    sb.position.set(-3 + i, -0.5, -11.1); scene.add(sb); return sb;
+  });
+
+  /* Particles */
+  const pN = mob ? 250 : 600;
+  const pp = new Float32Array(pN * 3), pc = new Float32Array(pN * 3);
+  for (let i = 0; i < pN; i++) {
+    pp[i*3]   = (Math.random() - .5) * 20;
+    pp[i*3+1] = Math.random() * 12 - 1;
+    pp[i*3+2] = (Math.random() - .5) * 24;
+    const tv  = Math.random();
+    pc[i*3]   = .78 + tv * .18;
+    pc[i*3+1] = .65 + tv * .18;
+    pc[i*3+2] = .28 + tv * .10;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  pGeo.setAttribute('color',    new THREE.BufferAttribute(pc, 3));
+  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({
+    vertexColors: true, size: 0.036, transparent: true, opacity: 0.55
+  }));
+  scene.add(pts);
+
+  /* Animate */
+  let t = 0, raf = null, vis = true;
+  const clock = new THREE.Clock();
+
+  new IntersectionObserver(e => {
+    vis = e[0].isIntersecting;
+    if (vis && !raf) anim();
+  }, { threshold: 0 }).observe(document.getElementById('hero'));
+
+  function anim() {
+    if (!vis) { raf = null; return; }
+    raf = requestAnimationFrame(anim);
+    const dt = clock.getDelta(); t += dt;
+
+    camera.position.x += (Math.sin(t * .11) * .65 - camera.position.x) * .022;
+    camera.position.y += (1.6 + Math.sin(t * .16) * .28 - camera.position.y) * .022;
+    camera.position.z += (10  + Math.sin(t * .08) * 1.3 - camera.position.z) * .014;
+    camera.lookAt(Math.sin(t * .07) * .2, 2.1, 0);
+
+    sBars.forEach((sb, i) => {
+      const h = .35 + Math.abs(Math.sin(t * 2.1 + i * .88)) * 1.7;
+      sb.scale.y = h;
+      sb.position.y = -1 + h * .22;
+    });
+
+    pts.rotation.y = t * .015;
+    scrM.emissiveIntensity = .58 + Math.sin(t * 13) * .022;
+    scPt.intensity = 3.2 + Math.sin(t * 10) * .35;
+
+    renderer.render(scene, camera);
+  }
+  anim();
+
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const nW = window.innerWidth, nH = window.innerHeight;
+      camera.aspect = nW / nH;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nW, nH);
+    }, 200);
+  });
+})();
+</script>
+</body>
+</html>
